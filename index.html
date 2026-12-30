@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DUM10122 / DUM10222 — Aplikasi Pengajaran, Pembelajaran & Pemulihan 15 Minggu</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langkau ke kandungan utama</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">∑</div>
+        <div>
+          <h1>DUM10122 / DUM10222 — Engineering Mathematics 1</h1>
+          <p class="subtitle">Aplikasi Pengajaran &amp; Pembelajaran 15 Minggu · Laporan Kesilapan Biasa Pelajar</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" id="btn-theme-toggle" class="icon-btn" aria-label="Tukar tema gelap/cerah" title="Tukar tema">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navigasi utama" role="tablist">
+      <button type="button" class="nav-tab active" role="tab" aria-selected="true" aria-controls="panel-weeks" id="tab-weeks" data-tab="weeks">
+        📅 Pengajaran 15 Minggu
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-errors" id="tab-errors" data-tab="errors">
+        📊 Laporan Kesilapan Pelajar
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-course" id="tab-course" data-tab="course">
+        📘 Silibus &amp; Penilaian
+      </button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="app-main">
+    <!-- TAB 1: 15 WEEKS -->
+    <section id="panel-weeks" class="tab-panel active" role="tabpanel" aria-labelledby="tab-weeks">
+      <div class="weeks-layout">
+        <aside class="weeks-sidebar" aria-label="Senarai 15 Minggu">
+          <div class="sidebar-controls">
+            <label for="week-search" class="sr-only">Cari topik atau minggu</label>
+            <input type="search" id="week-search" class="search-input" placeholder="Cari topik, subtopik, kata kunci...">
+            <div class="unit-filters" role="group" aria-label="Tapis mengikut Unit">
+              <button type="button" class="filter-chip active" data-unit="all">Semua</button>
+              <button type="button" class="filter-chip" data-unit="U1">U1</button>
+              <button type="button" class="filter-chip" data-unit="U2">U2</button>
+              <button type="button" class="filter-chip" data-unit="U3">U3</button>
+              <button type="button" class="filter-chip" data-unit="U4">U4</button>
+              <button type="button" class="filter-chip" data-unit="U5">U5</button>
+            </div>
+            <div class="progress-summary">
+              <span id="weeks-progress-text">0 / 15 minggu selesai</span>
+              <div class="progress-bar-track" aria-hidden="true">
+                <div class="progress-bar-fill" id="weeks-progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          <ul id="weeks-list" class="weeks-list"></ul>
+        </aside>
+
+        <div class="week-detail" id="week-detail-container" tabindex="-1">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: STUDENT ERROR REPORT -->
+    <section id="panel-errors" class="tab-panel" role="tabpanel" aria-labelledby="tab-errors" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Laporan Kesilapan Biasa Pelajar</h2>
+          <p class="muted">Kursus: DUM10122 – Engineering Mathematics 1 (DNS) · Penilaian: Test 1 (LO1T1), Test 2 &amp; Final Examination</p>
+        </div>
+      </div>
+
+      <!-- Cross-student Error Patterns -->
+      <div class="card">
+        <div class="card-header-row">
+          <h3>Corak Kesilapan Merentas Pelajar (Nama Dianonimkan)</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Topik / Kemahiran</th>
+                <th>Kesilapan Biasa</th>
+                <th>Pelajar (Anonim)</th>
+                <th>Minggu Berkaitan</th>
+              </tr>
+            </thead>
+            <tbody id="patterns-table-body"></tbody>
+          </table>
+        </div>
+        <div class="callout callout-success">
+          <strong>Kekuatan Bersama:</strong> Trigonometri asas (Test 1 Q4) dan bentuk trigonometri nombor kompleks (Test 2 4a) paling kerap dijawab dengan betul.
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 3: COURSE OVERVIEW & RESOURCES -->
+    <section id="panel-course" class="tab-panel" role="tabpanel" aria-labelledby="tab-course" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Maklumat Kursus &amp; Penilaian</h2>
+          <p class="muted">DUM10122 / DUM10222 – Engineering Mathematics 1 / Mathematics (Diploma, Semester 1) · 2 Kredit (SLT 80 jam; FTF 50 jam)</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Hasil Pembelajaran Kursus (CLO)</h3>
+          <ul class="bullet-list" id="clo-list"></ul>
+        </div>
+        <div class="card">
+          <h3>Penilaian &amp; Pemberat (Lulus: 50%)</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Penilaian</th>
+                  <th>Unit</th>
+                  <th>Pemberat</th>
+                </tr>
+              </thead>
+              <tbody id="assessment-table-body"></tbody>
+            </table>
+          </div>
+          <p class="note-text">Catatan: Silibus tidak menetapkan minggu ujian. Pelan mencadangkan Test 1 pada Minggu 10 dan Test 2 pada Minggu 15. Sahkan dengan kalendar akademik.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Strategi Sokongan Kejayaan Pelajar</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Strategi</th>
+                <th>Bila</th>
+                <th>Tujuan</th>
+              </tr>
+            </thead>
+            <tbody id="support-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Cadangan Penjanaan Bahan &amp; Alat</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Jenis Bahan</th>
+                  <th>Alat</th>
+                  <th>Cara Menjana</th>
+                </tr>
+              </thead>
+              <tbody id="tools-table-body"></tbody>
+            </table>
+          </div>
+          <div class="callout callout-info" style="margin-top: 1rem;">
+            <strong>Templat Arahan AI:</strong>
+            <p class="prompt-box" id="ai-prompt-template"></p>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-copy-prompt">Salin Arahan AI</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Sumber Pembelajaran &amp; Rujukan</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Sumber</th>
+                  <th>Kegunaan</th>
+                </tr>
+              </thead>
+              <tbody id="resources-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>DUM10122 / DUM10222 Engineering Mathematics 1 · Pelan Pengajaran 15 Minggu &amp; Pemulihan Pelajar · Kemajuan disimpan secara automatik dalam pelayar anda.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="materials.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
